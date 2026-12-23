@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Vitalis Lab — Longevity, Biohacking &amp; Brain Science</title>
+    <link>https://www.youtube.com/@VitalisLabHQ</link>
+    <description>Evidence-based deep dives on longevity, neuroscience, dopamine, sleep optimization, and human biology protocols to upgrade your healthspan.</description>
+    <language>en-us</language>
+    <copyright>© 2026 Vitalis Lab</copyright>
+    <lastBuildDate>Wed, 23 Dec 2026 00:34:31 +0000</lastBuildDate>
+    <atom:link href="https://heatox.github.io/vitalis-lab-auto/podcast.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>Vitalis Lab</itunes:author>
+    <itunes:summary>Evidence-based deep dives on longevity, neuroscience, dopamine, sleep optimization, and human biology protocols to upgrade your healthspan.</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://heatox.github.io/vitalis-lab-auto/cover.jpg"/>
+    <image>
+      <url>https://heatox.github.io/vitalis-lab-auto/cover.jpg</url>
+      <title>Vitalis Lab — Longevity, Biohacking &amp; Brain Science</title>
+      <link>https://www.youtube.com/@VitalisLabHQ</link>
+    </image>
+    <itunes:owner>
+      <itunes:name>Vitalis Lab</itunes:name>
+      <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Science"/>
+  </channel>
+</rss>
