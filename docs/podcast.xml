@@ -6,7 +6,7 @@
     <description>Evidence-based deep dives on longevity, neuroscience, dopamine, sleep optimization, and human biology protocols to upgrade your healthspan.</description>
     <language>en-us</language>
     <copyright>© 2026 Vitalis Lab</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 00:34:31 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:48:54 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/vitalis-lab-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Vitalis Lab</itunes:author>
     <itunes:summary>Evidence-based deep dives on longevity, neuroscience, dopamine, sleep optimization, and human biology protocols to upgrade your healthspan.</itunes:summary>
@@ -23,5 +23,22 @@
       <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
     </itunes:owner>
     <itunes:category text="Science"/>
+    <item>
+      <title>Welcome to Vitalis Lab — Official Trailer</title>
+      <description>Official trailer for Vitalis Lab. Evidence-based longevity, biohacking, and brain science protocols.
+
+Watch the full video on YouTube: https://www.youtube.com/@VitalisLabHQ</description>
+      <itunes:summary>Official trailer for Vitalis Lab. Evidence-based longevity, biohacking, and brain science protocols.
+
+Watch the full video on YouTube: https://www.youtube.com/@VitalisLabHQ</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 00:48:54 +0000</pubDate>
+      <guid isPermaLink="false">vitalis-lab-20261223_0048-Welcome_to_Vitalis_Lab_O</guid>
+      <enclosure url="https://github.com/HeatoX/vitalis-lab-auto/releases/download/podcast-audio/ep_20261223_0048_Welcome_to_Vitalis_Lab_Official_Trailer.mp3" length="320342" type="audio/mpeg"/>
+      <itunes:duration>00:00:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://heatox.github.io/vitalis-lab-auto/cover.jpg"/>
+      <link>https://www.youtube.com/@VitalisLabHQ</link>
+    </item>
   </channel>
 </rss>

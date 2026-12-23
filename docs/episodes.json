@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "guid": "vitalis-lab-20261223_0048-Welcome_to_Vitalis_Lab_O",
+    "title": "Welcome to Vitalis Lab — Official Trailer",
+    "description": "Official trailer for Vitalis Lab. Evidence-based longevity, biohacking, and brain science protocols.\n\nWatch the full video on YouTube: https://www.youtube.com/@VitalisLabHQ",
+    "pub_date": "Wed, 23 Dec 2026 00:48:54 +0000",
+    "audio_url": "https://github.com/HeatoX/vitalis-lab-auto/releases/download/podcast-audio/ep_20261223_0048_Welcome_to_Vitalis_Lab_Official_Trailer.mp3",
+    "byte_size": 320342,
+    "duration_hms": "00:00:22",
+    "youtube_url": "https://www.youtube.com/@VitalisLabHQ"
+  }
+]
