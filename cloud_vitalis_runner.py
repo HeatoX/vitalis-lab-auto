@@ -192,6 +192,9 @@ def main() -> None:
         yt_title = pkg.get("youtube_title") or topic["title"]
         yt_desc = (
             f"🧬 {pkg.get('description_intro', topic['hook'])}\n\n"
+            f"📘 GET THE 30-DAY DOPAMINE, FOCUS & DEEP SLEEP PROTOCOL (Full PDF + Printable 30-Day Tracker):\n"
+            f"👉 https://pablogon4.gumroad.com/l/30-day-dopamine-sleep-protocol\n\n"
+            f"🎧 Listen on Spotify: https://open.spotify.com/show/7KIFTXyWJbOXed8b4ltzwm\n\n"
             f"⏱️ CHAPTERS:\n" + "\n".join(ch_lines) + "\n\n"
             f"🔔 Subscribe to @VitalisLabHQ for evidence-based longevity & neuroscience protocols.\n"
             f"(Educational content only — not medical advice.)\n\n"
@@ -241,6 +244,8 @@ def main() -> None:
             yt_title = f"{yt_title[:86]} #Shorts"
         yt_desc = (
             f"🧬 {pkg.get('description_intro', topic['hook'])}\n\n"
+            f"📘 Get The 30-Day Dopamine, Focus & Deep Sleep Protocol (PDF + Printable Tracker):\n"
+            f"👉 https://pablogon4.gumroad.com/l/30-day-dopamine-sleep-protocol\n\n"
             f"⚡ Full longevity & neuroscience protocols on @VitalisLabHQ.\n\n"
             f"#Biohacking #Longevity #BrainScience #VitalisLab #Shorts{ai_ht}"
         )
