@@ -1,53 +1,64 @@
 {
-  "updated_at": "2026-12-23T01:10:03",
+  "updated_at": "2026-12-24T01:11:46",
   "channel": "VITALIS LAB",
-  "subscribers": 0,
-  "delta_subs": 0,
-  "total_views": 3,
-  "delta_views": 0,
-  "video_count": 3,
+  "subscribers": 1,
+  "delta_subs": 1,
+  "total_views": 45,
+  "delta_views": 42,
+  "video_count": 4,
   "top_videos": [
     {
       "id": "XV7xGQDM7-c",
       "title": "Why Slow Cardio Rebuilds Your Mitochondria #Biohacking #Shorts",
-      "views": 16,
+      "views": 42,
       "likes": 1,
-      "score": 28
+      "score": 54
     },
     {
-      "id": "YrpSQ_Fi5Xs",
-      "title": "30 Days No Alcohol: Liver & Heart #Biohacking #Shorts",
-      "views": 4,
-      "likes": 0,
-      "score": 4
+      "id": "l2PNQk4AoCU",
+      "title": "Your Brain After 14 Days Without Sugar #Biohacking #Shorts",
+      "views": 8,
+      "likes": 2,
+      "score": 32
     },
     {
       "id": "3Zld1G2EXAA",
       "title": "How Scrolling in Bed Quietly Rewires Your Brain | Vitalis Lab",
-      "views": 1,
+      "views": 4,
       "likes": 0,
-      "score": 1
+      "score": 4
     }
   ],
   "analytics_v2": {
     "available": true,
     "countries": [],
-    "traffic_sources": [],
-    "avg_retention_pct": 0.0,
+    "traffic_sources": [
+      {
+        "source": "YT_SEARCH",
+        "views": 2,
+        "ret_pct": 89.3
+      },
+      {
+        "source": "YT_CHANNEL",
+        "views": 1,
+        "ret_pct": 42.7
+      }
+    ],
+    "avg_retention_pct": 66.0,
     "watch_hours_28d": 0.0,
     "subs_gained_28d": 0,
-    "views_28d": 0
+    "views_28d": 3
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Por qué [X Hábito] está destruyendo tus mitocondrias lentamente",
-      "Lo que pasa en tu cerebro tras 30 días sin [X]",
-      "El protocolo de [Especialista] para hackear tu rendimiento mental"
+      "Why [Counter-intuitive Habit] Rebuilds Your [Target Organ/Cell]",
+      "Your [Brain/Body] After [X] Days Without [Common Substance]",
+      "How [Micro-Habit] Quietly Destroys/Upgrades Your [Biomarker]"
     ],
     "thumbnail_guidelines": [
-      "Usa alto contraste con fondo oscuro y un elemento biológico brillante en rojo o verde",
-      "Primer plano de rostro humano con escaneo cerebral o efecto HUD minimalista",
-      "Texto grande y directo de máximo 3 palabras con tipografía sans-serif"
+      "Visual médico-futurista: Biología 3D ultra nítida (mitocondria, sinapsis) sobre fondo negro puro para destacar en feed móvil.",
+      "Micro-texto de alto impacto: Máximo 3 palabras clave en inglés de alto contraste (ej: 'CELL RESCUE') en tipografía bold.",
+      "Split visual antes/después sutil que denote deterioro vs regeneración biológica para activar curiosidad inmediata."
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -57,16 +68,16 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Cardio lento y optimización mitocondrial",
-      "Neuroplasticidad y dopamina por uso de pantallas",
-      "Protocolos de detoxificación y rendimiento hepático/cerebral"
+      "Salud mitocondrial y protocolos de longevidad celular (Cardio Zona 2, autofagia).",
+      "Efectos neurológicos de la abstinencia de azúcar y reseteo de dopamina.",
+      "Neuroplasticidad aplicada y optimización circadiana del sueño profundo."
     ],
     "angles_to_avoid": [
-      "Consejos médicos genéricos sin respaldo científico",
-      "Retos de bienestar vagos sin métricas de rendimiento medibles"
+      "Formatos pasivos y reflexivos sin gancho biológico de urgencia (ej: 'quietly rewires').",
+      "Consejos genéricos de bienestar sin respaldo neuroquímico o celular tangible."
     ],
-    "daily_action_summary": "Analiza retención inicial, optimiza ganchos de 3 segundos y publica 1 Short diario enfocado en dopamina.",
+    "daily_action_summary": "Prioriza Shorts sobre regeneración mitocondrial y cerebro; los ganchos biológicos contraintuitivos son los que traccionan.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
-    "estimated_monthly_usd": "$1,080 – $1,800 USD/mes"
+    "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
 }
