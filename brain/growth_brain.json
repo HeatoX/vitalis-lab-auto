@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-24T01:11:46",
+  "updated_at": "2026-12-25T01:13:17",
   "channel": "VITALIS LAB",
   "subscribers": 1,
-  "delta_subs": 1,
-  "total_views": 45,
-  "delta_views": 42,
-  "video_count": 4,
+  "delta_subs": 0,
+  "total_views": 68,
+  "delta_views": 23,
+  "video_count": 5,
   "top_videos": [
     {
       "id": "XV7xGQDM7-c",
@@ -15,18 +15,18 @@
       "score": 54
     },
     {
-      "id": "l2PNQk4AoCU",
-      "title": "Your Brain After 14 Days Without Sugar #Biohacking #Shorts",
-      "views": 8,
+      "id": "7IXr6seqPwE",
+      "title": "Your Body After 24 Hours Without Food #Biohacking #Shorts",
+      "views": 20,
       "likes": 2,
-      "score": 32
+      "score": 44
     },
     {
-      "id": "3Zld1G2EXAA",
-      "title": "How Scrolling in Bed Quietly Rewires Your Brain | Vitalis Lab",
-      "views": 4,
-      "likes": 0,
-      "score": 4
+      "id": "l2PNQk4AoCU",
+      "title": "Your Brain After 14 Days Without Sugar #Biohacking #Shorts",
+      "views": 14,
+      "likes": 2,
+      "score": 38
     }
   ],
   "analytics_v2": {
@@ -34,31 +34,46 @@
     "countries": [],
     "traffic_sources": [
       {
-        "source": "YT_SEARCH",
-        "views": 2,
-        "ret_pct": 89.3
+        "source": "SHORTS",
+        "views": 29,
+        "ret_pct": 55.1
       },
       {
-        "source": "YT_CHANNEL",
+        "source": "YT_SEARCH",
+        "views": 9,
+        "ret_pct": 44.7
+      },
+      {
+        "source": "RELATED_VIDEO",
+        "views": 2,
+        "ret_pct": 5.9
+      },
+      {
+        "source": "YT_OTHER_PAGE",
+        "views": 2,
+        "ret_pct": 8.8
+      },
+      {
+        "source": "NO_LINK_OTHER",
         "views": 1,
-        "ret_pct": 42.7
+        "ret_pct": 36.1
       }
     ],
-    "avg_retention_pct": 66.0,
-    "watch_hours_28d": 0.0,
+    "avg_retention_pct": 37.7,
+    "watch_hours_28d": 0.2,
     "subs_gained_28d": 0,
-    "views_28d": 3
+    "views_28d": 44
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Why [Counter-intuitive Habit] Rebuilds Your [Target Organ/Cell]",
-      "Your [Brain/Body] After [X] Days Without [Common Substance]",
-      "How [Micro-Habit] Quietly Destroys/Upgrades Your [Biomarker]"
+      "Why [Counterintuitive Action] Rebuilds Your [Cellular Target]",
+      "Your [Body/Brain] After [Specific Timeframe] Without [Daily Stimulant/Food]",
+      "The Longevity Protocol: How [Compound/Habit] Upgrades [Biomarker]"
     ],
     "thumbnail_guidelines": [
-      "Visual médico-futurista: Biología 3D ultra nítida (mitocondria, sinapsis) sobre fondo negro puro para destacar en feed móvil.",
-      "Micro-texto de alto impacto: Máximo 3 palabras clave en inglés de alto contraste (ej: 'CELL RESCUE') en tipografía bold.",
-      "Split visual antes/después sutil que denote deterioro vs regeneración biológica para activar curiosidad inmediata."
+      "Visuales biomédicos de alto contraste (fondo oscuro con glow cian/ámbar) enfocados en células u órganos.",
+      "Tipografía bold con un máximo de 3 palabras de impacto clínico (ej. 'CELL REPAIR', 'HOUR 24').",
+      "Elementos comparativos microscópicos tipo 'Before vs After' sin saturar la composición."
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -68,15 +83,15 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Salud mitocondrial y protocolos de longevidad celular (Cardio Zona 2, autofagia).",
-      "Efectos neurológicos de la abstinencia de azúcar y reseteo de dopamina.",
-      "Neuroplasticidad aplicada y optimización circadiana del sueño profundo."
+      "Salud mitocondrial y entrenamiento en Zona 2",
+      "Cronología celular del ayuno intermitente y autofagia",
+      "Neurobiología del detox de dopamina y azúcar"
     ],
     "angles_to_avoid": [
-      "Formatos pasivos y reflexivos sin gancho biológico de urgencia (ej: 'quietly rewires').",
-      "Consejos genéricos de bienestar sin respaldo neuroquímico o celular tangible."
+      "Consejos genéricos de fitness de gimnasio sin respaldo de biología molecular.",
+      "Explicaciones teóricas largas sin un gancho de transformación visual en los primeros 3 segundos."
     ],
-    "daily_action_summary": "Prioriza Shorts sobre regeneración mitocondrial y cerebro; los ganchos biológicos contraintuitivos son los que traccionan.",
+    "daily_action_summary": "Produce 1 Short diario enfocado en cronologías biológicas de impacto celular para elevar la retención en el feed de Shorts sobre el 60%.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
