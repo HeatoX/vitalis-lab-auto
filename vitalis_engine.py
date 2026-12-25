@@ -111,25 +111,32 @@ Return ONLY valid JSON:
 
 def generate_short_biotech_script(topic: Dict[str, str]) -> Dict[str, Any]:
     gb = _load_growth_directives()
-    prompt = f"""You are the writer for 'Vitalis Lab' (English Longevity, Biohacking & Brain Science).
-Write a viral, save-worthy 55-second vertical YouTube Short (9:16) on:
+    prompt = f"""You are the lead viral Short writer for 'Vitalis Lab' (English Longevity, Biohacking & Neuroscience — Huberman Lab meets Veritasium).
+Write a viral, save-worthy 48-second vertical YouTube Short (9:16) on:
 TOPIC: "{topic['title']}"
+SCIENCE PREMISE: "{topic['hook']}"
 {gb}
-RULES:
-1. SECOND-ZERO HOOK: First 7 words must deliver an immediate biological insight.
-2. LENGTH: Exact spoken narration of 125 to 145 words in English (50-58 seconds spoken).
-3. STRUCTURE: Hook -> Mechanism in plain English -> 1 actionable takeaway viewers will save and share.
-4. VISUAL QUERIES: 5 short 2-3 word vertical science/lifestyle stock queries.
+VIRAL 500K+ VIEW SCIENCE SHORT RULES (STRICT):
+1. 0.0-TO-1.5 SECOND SHOCK HOOK: The VERY FIRST sentence (7 to 11 words MAX) MUST be a counter-intuitive biological alert or hard number — e.g.:
+   - "Stop drinking coffee in the first ninety minutes after waking up."
+   - "One two-minute breathing pattern drops cortisol faster than meditation."
+   - "Your brain flushes toxic proteins only during one specific sleep window."
+   NO slow intros, NO "Did you know", NO "Today we'll talk about".
+2. MID-VIDEO MECHANISM TWIST (~second 20): Include a crisp pivot like "Here is what actually happens inside your brain..."
+3. LENGTH: Exact spoken narration of 115 to 132 words in English (46-52 seconds spoken — dense, zero filler, 1 concrete actionable protocol viewers will save & share).
+4. HOOK BANNER: 3 to 5 UPPERCASE clinical power words for the 2.6-second top banner (e.g. "90-MINUTE CAFFEINE RULE", "RESET YOUR DOPAMINE", "DEEP SLEEP PROTOCOL").
+5. VISUAL QUERIES: 7 short 2-3 word vertical science/lifestyle stock queries (brain neuron, morning sunlight, athlete running, coffee slow motion, laboratory microscope, cold water, peaceful sleep).
 
 Return ONLY valid JSON:
 {{
-  "youtube_title": "Sharp viral English science Short title (max 60 chars) #Biohacking #Shorts",
+  "youtube_title": "Sharp viral English science Short title (max 58 chars) #Biohacking #Shorts",
+  "hook_banner": "3 TO 5 UPPERCASE POWER WORDS",
   "description_intro": "1-2 clear sentences.",
   "tags": ["10 English longevity/neuroscience SEO tags"],
-  "narration": "125-145 words of crisp continuous narration...",
-  "video_queries": ["q1", "q2", "q3", "q4", "q5"]
+  "narration": "115-132 words of crisp continuous narration...",
+  "video_queries": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"]
 }}"""
-    data = _call_gemini_json(prompt, temperature=0.7)
+    data = _call_gemini_json(prompt, temperature=0.74)
     if not data.get("narration"):
         raise RuntimeError("Gemini returned empty Short narration.")
     return data
@@ -205,21 +212,38 @@ def _probe_duration(p: Path) -> float:
     )
 
 
-def mix_biotech_audio(voice_mp3: Path, out_m4a: Path) -> Tuple[Path, float, float]:
-    """Crisp broadcast science voice + clean futuristic ambient harmonic bed (-14 LUFS)."""
+def mix_biotech_audio(voice_mp3: Path, out_m4a: Path, is_short: bool = False) -> Tuple[Path, float, float]:
+    """Crisp broadcast science voice + futuristic ambient harmonic bed (-14 LUFS).
+    For Shorts: instant 80ms vocal entry + clean biotech sub-pulse on frame 1."""
     v_dur = _probe_duration(voice_mp3)
-    total_dur = v_dur + 2.2
-    fade_st = max(1.0, total_dur - 2.5)
-    fc = (
-        f"[0:a]aresample=44100,adelay=350|350,"
-        f"equalizer=f=130:t=q:w=1.2:g=2.2,equalizer=f=3500:t=q:w=1.4:g=2.0[v];"
-        f"sine=frequency=110:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.22:d=0.40,volume=0.022,lowpass=f=220,"
-        f"afade=t=in:st=0:d=2,afade=t=out:st={fade_st:.2f}:d=2.5[pad1];"
-        f"sine=frequency=164.81:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.16:d=0.45,volume=0.015,lowpass=f=280,"
-        f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=2.5[pad2];"
-        f"[v][pad1][pad2]amix=inputs=3:duration=first:dropout_transition=2,"
-        f"loudnorm=I=-14:TP=-1.5:LRA=8[aout]"
-    )
+    total_dur = v_dur + (1.2 if is_short else 2.2)
+    fade_out = 1.3 if is_short else 2.5
+    fade_st = max(1.0, total_dur - fade_out)
+    delay_ms = 80 if is_short else 350
+
+    if is_short:
+        fc = (
+            f"[0:a]aresample=44100,adelay={delay_ms}|{delay_ms},"
+            f"equalizer=f=130:t=q:w=1.2:g=2.6,equalizer=f=3500:t=q:w=1.4:g=2.4[v];"
+            f"sine=frequency=65:sample_rate=44100:duration=0.85,volume=0.20,lowpass=f=150,afade=t=in:st=0:d=0.02,afade=t=out:st=0.10:d=0.72[hit];"
+            f"sine=frequency=110:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.28:d=0.40,volume=0.025,lowpass=f=220,"
+            f"afade=t=in:st=0:d=0.5,afade=t=out:st={fade_st:.2f}:d={fade_out}[pad1];"
+            f"sine=frequency=164.81:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.19:d=0.45,volume=0.017,lowpass=f=280,"
+            f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_st:.2f}:d={fade_out}[pad2];"
+            f"[v][hit][pad1][pad2]amix=inputs=4:duration=first:dropout_transition=2,"
+            f"loudnorm=I=-14:TP=-1.2:LRA=7[aout]"
+        )
+    else:
+        fc = (
+            f"[0:a]aresample=44100,adelay={delay_ms}|{delay_ms},"
+            f"equalizer=f=130:t=q:w=1.2:g=2.2,equalizer=f=3500:t=q:w=1.4:g=2.0[v];"
+            f"sine=frequency=110:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.22:d=0.40,volume=0.022,lowpass=f=220,"
+            f"afade=t=in:st=0:d=2,afade=t=out:st={fade_st:.2f}:d=2.5[pad1];"
+            f"sine=frequency=164.81:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.16:d=0.45,volume=0.015,lowpass=f=280,"
+            f"afade=t=in:st=0:d=2.5,afade=t=out:st={fade_st:.2f}:d=2.5[pad2];"
+            f"[v][pad1][pad2]amix=inputs=3:duration=first:dropout_transition=2,"
+            f"loudnorm=I=-14:TP=-1.5:LRA=8[aout]"
+        )
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
@@ -232,6 +256,86 @@ def mix_biotech_audio(voice_mp3: Path, out_m4a: Path) -> Tuple[Path, float, floa
         check=True,
     )
     return out_m4a, total_dur, v_dur
+
+
+def build_vitalis_short_ass(text: str, voice_dur: float, out_ass: Path, hook_banner: str = "") -> Path:
+    """Pro 1080x1920 centered Biotech-Emerald (#10E8B8) & Pure-White word-pop ASS captions for Vitalis Lab Shorts."""
+    words = _clean_tts(text).split()
+    if not words:
+        return out_ass
+
+    groups: List[List[str]] = []
+    i = 0
+    while i < len(words):
+        chunk = words[i : i + 3]
+        if len(chunk) == 3 and sum(len(w) for w in chunk) > 19:
+            chunk = words[i : i + 2]
+        groups.append(chunk)
+        i += len(chunk)
+
+    def _w_weight(w: str) -> float:
+        return max(2.5, len(w) + (5.5 if w.endswith((".", "!", "?")) else 0.0) + (2.5 if w.endswith((",", ";", "—")) else 0.0))
+
+    total_w = float(sum(_w_weight(w) for g in groups for w in g)) or 1.0
+    usable = max(3.0, voice_dur - 0.15)
+
+    def _ass_ts(sec: float) -> str:
+        sec = max(0.0, sec)
+        cs = int(round((sec - int(sec)) * 100))
+        if cs >= 100:
+            sec += 1
+            cs = 0
+        s = int(sec)
+        h, s = divmod(s, 3600)
+        m, s = divmod(s, 60)
+        return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+    def _esc(s: str) -> str:
+        return s.replace("\\", "").replace("{", "(").replace("}", ")")
+
+    header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        "PlayResX: 1080\n"
+        "PlayResY: 1920\n"
+        "ScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        "Style: BioCap,DejaVu Sans,68,&H00FFFFFF,&H00FFFFFF,&H00060B12,&H96000000,-1,0,0,0,100,100,1.4,0,1,5.2,3,5,70,70,0,1\n"
+        # Biotech Emerald #10E8B8 -> ASS BGR &H00B8E810
+        "Style: BioHook,DejaVu Sans,54,&H00B8E810,&H00B8E810,&H00060E16,&HC8060E16,-1,0,0,0,100,100,2.2,0,3,12,0,8,60,60,340,1\n"
+        "Style: BrandTag,DejaVu Sans,28,&H00E0FFF8,&H00E0FFF8,&H00060E16,&H80000000,-1,0,0,0,100,100,4.0,0,1,2.2,1,8,60,60,280,1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+
+    events: List[str] = [f"Dialogue: 1,0:00:00.00,{_ass_ts(voice_dur + 1.0)},BrandTag,,0,0,0,,VITALIS LAB"]
+    clean_banner = _esc((hook_banner or "").upper().strip()[:32])
+    if clean_banner:
+        events.append(
+            f"Dialogue: 2,0:00:00.00,0:00:02.60,BioHook,,0,0,0,,"
+            f"{{\\fad(120,280)\\t(0,180,\\fscx105\\fscy105)\\t(180,350,\\fscx100\\fscy100)}}{clean_banner}"
+        )
+
+    cur = 0.08
+    for g in groups:
+        g_durs = [usable * (_w_weight(w) / total_w) for w in g]
+        for active_idx, w_dur in enumerate(g_durs):
+            st = cur
+            en = cur + max(0.14, w_dur)
+            rendered = []
+            for j, w in enumerate(g):
+                uw = _esc(w.upper())
+                if j == active_idx:
+                    rendered.append(f"{{\\c&H00B8E810&\\fscx108\\fscy108}}{uw}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
+                else:
+                    rendered.append(uw)
+            events.append(f"Dialogue: 3,{_ass_ts(st)},{_ass_ts(en)},BioCap,,0,0,0,,{' '.join(rendered)}")
+            cur = en
+
+    out_ass.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+    return out_ass
 
 
 def build_synced_srt(text: str, voice_dur: float, out_srt: Path, words_per_line: int = 6) -> Path:
@@ -332,16 +436,18 @@ def render_vitalis_video(
 
     work = out_mp4.parent / "_cinema"
     work.mkdir(parents=True, exist_ok=True)
-    fps = 24
-    clip_dur = 6.5 if width >= height else 4.6
+    is_short = height > width
+    fps = 30 if is_short else 24
+    clip_dur = 3.2 if is_short else 6.5
+    fd = 0.22 if is_short else 0.35
 
     norm_clips: List[Path] = []
     for idx, src in enumerate(clips):
         dst = work / f"seg_{idx:02d}.mp4"
         vf = (
             f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
-            f"fps={fps},eq=brightness=-0.03:contrast=1.10:saturation=1.06,vignette=PI/5.2,"
-            f"fade=t=in:st=0:d=0.35,fade=t=out:st={clip_dur - 0.35:.2f}:d=0.35,format=yuv420p"
+            f"fps={fps},eq=brightness=-0.03:contrast=1.14:saturation=1.08,vignette=PI/5.0,"
+            f"fade=t=in:st=0:d={fd:.2f},fade=t=out:st={clip_dur - fd:.2f}:d={fd:.2f},format=yuv420p"
         )
         subprocess.run(
             [
@@ -349,7 +455,7 @@ def render_vitalis_video(
                 "-stream_loop", "-1", "-i", str(src),
                 "-t", f"{clip_dur:.2f}",
                 "-vf", vf,
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an",
                 str(dst),
             ],
             check=True,
@@ -357,28 +463,32 @@ def render_vitalis_video(
         norm_clips.append(dst)
 
     thumb_bg = work / "thumb_bg.jpg"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.0", "-i", str(norm_clips[0]), "-vframes", "1", "-q:v", "2", str(thumb_bg)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(norm_clips[0]), "-vframes", "1", "-q:v", "2", str(thumb_bg)], check=True)
 
     concat_txt = work / "reel.txt"
     concat_txt.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in norm_clips), encoding="utf-8")
     reel_mp4 = work / "reel_base.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(reel_mp4)], check=True)
 
-    srt_esc = srt_path.resolve().as_posix().replace(":", r"\:")
-    fsize = 20 if width >= height else 18
-    margin_v = 56 if width >= height else 112
-    style = (
-        f"FontName=DejaVu Sans,FontSize={fsize},Bold=1,PrimaryColour=&H00F2FFF8,"
-        f"OutlineColour=&H00060B12,BorderStyle=1,Outline=2.2,Shadow=1,Alignment=2,MarginV={margin_v}"
-    )
+    sub_esc = srt_path.resolve().as_posix().replace(":", r"\:")
+    if srt_path.suffix.lower() == ".ass":
+        vf_sub = f"ass='{sub_esc}'"
+    else:
+        fsize = 20 if width >= height else 18
+        margin_v = 56 if width >= height else 112
+        style = (
+            f"FontName=DejaVu Sans,FontSize={fsize},Bold=1,PrimaryColour=&H00F2FFF8,"
+            f"OutlineColour=&H00060B12,BorderStyle=1,Outline=2.2,Shadow=1,Alignment=2,MarginV={margin_v}"
+        )
+        vf_sub = f"subtitles='{sub_esc}':force_style='{style}'"
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
             "-stream_loop", "-1", "-i", str(reel_mp4),
             "-i", str(audio_m4a),
             "-map", "0:v:0", "-map", "1:a:0",
-            "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
-            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+            "-vf", vf_sub,
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-c:a", "copy", "-shortest", "-t", f"{total_dur:.2f}", "-movflags", "+faststart",
             str(out_mp4),
         ],

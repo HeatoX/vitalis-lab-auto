@@ -18,6 +18,7 @@ from topics_catalog import VITALIS_TOPICS
 from vitalis_engine import (
     _call_gemini_json,
     build_synced_srt,
+    build_vitalis_short_ass,
     fetch_biotech_cinema_clips,
     generate_long_biotech_script,
     generate_short_biotech_script,
@@ -233,11 +234,12 @@ def main() -> None:
     else:
         pkg = generate_short_biotech_script(topic)
         narration = pkg["narration"]
+        hook_banner = pkg.get("hook_banner") or "BRAIN PROTOCOL"
         voice_mp3 = synthesize_vitalis_voice(narration, out_dir / "voice_s.mp3", is_short=True)
-        audio_m4a, total_dur, v_dur = mix_biotech_audio(voice_mp3, out_dir / "master_s.m4a")
-        srt_file = build_synced_srt(narration, v_dur, out_dir / "subs_s.srt", words_per_line=4)
-        clips = fetch_biotech_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "brain_science"), out_dir / "clips_s", 1080, 1920, count=7)
-        video_mp4, _ = render_vitalis_video(clips, audio_m4a, total_dur, out_dir / "vitalis_short.mp4", srt_file, 1080, 1920)
+        audio_m4a, total_dur, v_dur = mix_biotech_audio(voice_mp3, out_dir / "master_s.m4a", is_short=True)
+        ass_file = build_vitalis_short_ass(narration, v_dur, out_dir / "subs_s.ass", hook_banner=hook_banner)
+        clips = fetch_biotech_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "brain_science"), out_dir / "clips_s", 1080, 1920, count=10)
+        video_mp4, _ = render_vitalis_video(clips, audio_m4a, total_dur, out_dir / "vitalis_short.mp4", ass_file, 1080, 1920)
 
         yt_title = pkg.get("youtube_title") or f"{topic['title'][:58]} #Biohacking #Shorts"
         if "#shorts" not in yt_title.lower():
