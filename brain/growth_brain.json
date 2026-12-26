@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-25T01:13:17",
+  "updated_at": "2026-12-26T01:07:52",
   "channel": "VITALIS LAB",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 68,
-  "delta_views": 23,
-  "video_count": 5,
+  "total_views": 100,
+  "delta_views": 32,
+  "video_count": 8,
   "top_videos": [
+    {
+      "id": "PN5jUqgPrqE",
+      "title": "Why Your Brain Wakes Up At 3 AM #Biohacking #Shorts",
+      "views": 104,
+      "likes": 3,
+      "score": 140
+    },
+    {
+      "id": "7wI4OlC8xIo",
+      "title": "Your Brain After 90 Minutes Without Coffee #Shorts",
+      "views": 43,
+      "likes": 3,
+      "score": 79
+    },
     {
       "id": "XV7xGQDM7-c",
       "title": "Why Slow Cardio Rebuilds Your Mitochondria #Biohacking #Shorts",
-      "views": 42,
+      "views": 43,
       "likes": 1,
-      "score": 54
-    },
-    {
-      "id": "7IXr6seqPwE",
-      "title": "Your Body After 24 Hours Without Food #Biohacking #Shorts",
-      "views": 20,
-      "likes": 2,
-      "score": 44
-    },
-    {
-      "id": "l2PNQk4AoCU",
-      "title": "Your Brain After 14 Days Without Sugar #Biohacking #Shorts",
-      "views": 14,
-      "likes": 2,
-      "score": 38
+      "score": 55
     }
   ],
   "analytics_v2": {
@@ -35,45 +35,45 @@
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 29,
-        "ret_pct": 55.1
+        "views": 42,
+        "ret_pct": 60.7
       },
       {
         "source": "YT_SEARCH",
-        "views": 9,
-        "ret_pct": 44.7
+        "views": 12,
+        "ret_pct": 35.2
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 2,
-        "ret_pct": 5.9
+        "views": 4,
+        "ret_pct": 6.1
+      },
+      {
+        "source": "YT_CHANNEL",
+        "views": 3,
+        "ret_pct": 71.7
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 2,
-        "ret_pct": 8.8
-      },
-      {
-        "source": "NO_LINK_OTHER",
-        "views": 1,
-        "ret_pct": 36.1
+        "views": 3,
+        "ret_pct": 32.5
       }
     ],
-    "avg_retention_pct": 37.7,
-    "watch_hours_28d": 0.2,
-    "subs_gained_28d": 0,
-    "views_28d": 44
+    "avg_retention_pct": 32.8,
+    "watch_hours_28d": 0.4,
+    "subs_gained_28d": 1,
+    "views_28d": 67
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Why [Counterintuitive Action] Rebuilds Your [Cellular Target]",
-      "Your [Body/Brain] After [Specific Timeframe] Without [Daily Stimulant/Food]",
-      "The Longevity Protocol: How [Compound/Habit] Upgrades [Biomarker]"
+      "Why Your Brain Wakes Up At [Specific Time] #[Niche]",
+      "Your Brain After [Time/Metric] Without [Stimulant]",
+      "Why [Contrarian Habit] Rebuilds Your [Biological Marker]"
     ],
     "thumbnail_guidelines": [
-      "Visuales biomédicos de alto contraste (fondo oscuro con glow cian/ámbar) enfocados en células u órganos.",
-      "Tipografía bold con un máximo de 3 palabras de impacto clínico (ej. 'CELL REPAIR', 'HOUR 24').",
-      "Elementos comparativos microscópicos tipo 'Before vs After' sin saturar la composición."
+      "Usar contraste alto con colores neon (verde biohacking o azul neurociencia)",
+      "Incluir un elemento visual anatómico simple y shocking (ej. cerebro brilhante o célula dañada)",
+      "Texto minimalista de máximo 3 palabras con tipografía sans-serif gruesa"
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -83,15 +83,15 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Salud mitocondrial y entrenamiento en Zona 2",
-      "Cronología celular del ayuno intermitente y autofagia",
-      "Neurobiología del detox de dopamina y azúcar"
+      "Optimización del sueño y despertares nocturnos (el formato corto de 3 AM funcionó mejor)",
+      "Neuroquímica del café y dependencia de la cafeína a corto plazo",
+      "Cardio de baja intensidad (Zone 2) y ciencia mitocondrial"
     ],
     "angles_to_avoid": [
-      "Consejos genéricos de fitness de gimnasio sin respaldo de biología molecular.",
-      "Explicaciones teóricas largas sin un gancho de transformación visual en los primeros 3 segundos."
+      "Consejos genéricos de salud sin un gancho biológico o neurológico fuerte",
+      "Rutinas largas sin una métrica de tiempo o impacto inmediato en el título"
     ],
-    "daily_action_summary": "Produce 1 Short diario enfocado en cronologías biológicas de impacto celular para elevar la retención en el feed de Shorts sobre el 60%.",
+    "daily_action_summary": "Publica 1 Short diario sobre hacks circadianos con retención mayor al 60% para escalar el canal.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
