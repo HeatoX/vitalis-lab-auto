@@ -24,6 +24,7 @@ import requests
 logger = logging.getLogger("PodcastPublisher")
 
 RELEASE_TAG = "podcast-audio"
+MAX_PAGES_EPISODES = 40
 
 
 def _slugify(text: str) -> str:
@@ -44,7 +45,7 @@ def _convert_to_podcast_mp3(source_media: Path, out_mp3: Path, title: str, artis
         "-i", str(source_media),
         "-vn",
         "-acodec", "libmp3lame",
-        "-b:a", "128k",
+        "-b:a", "96k",
         "-ar", "44100",
         "-ac", "2",
         "-metadata", f"title={title[:120]}",
@@ -194,27 +195,23 @@ def publish_podcast_episode(
 ) -> Optional[str]:
     """Converts audio to MP3, uploads to GitHub Releases, updates docs/podcast.xml."""
     try:
-        token = os.getenv("GITHUB_TOKEN", "").strip()
-        repo = os.getenv("GITHUB_REPOSITORY", "").strip() or config.get("github_repo", "")
-        if not token or not repo:
-            logger.info("Podcast publish skipped (no GITHUB_TOKEN/GITHUB_REPOSITORY in environment).")
-            return None
-
         clean_title = re.sub(r"\s*#[^\s]+", "", title).strip()
         date_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M")
         mp3_name = f"ep_{date_str}_{_slugify(clean_title)}.mp3"
-        mp3_path = source_media.parent / mp3_name
 
-        logger.info("🎙️ Encoding podcast MP3 (128kbps stereo): %s", mp3_name)
+        docs_dir = root_dir / "docs"
+        audio_dir = docs_dir / "audio"
+        audio_dir.mkdir(parents=True, exist_ok=True)
+        mp3_path = audio_dir / mp3_name
+
+        logger.info("🎙️ Encoding podcast MP3 (96kbps stereo -> GitHub Pages): %s", mp3_name)
         _convert_to_podcast_mp3(source_media, mp3_path, clean_title, config["author"], config["title"])
         byte_size = mp3_path.stat().st_size
 
-        release = _ensure_github_release(repo, token, RELEASE_TAG, f"{config['title']} — Podcast Audio")
-        audio_url = _upload_release_asset(repo, token, release, mp3_path, "audio/mpeg")
-        logger.info("☁️ Uploaded podcast MP3 to GitHub Releases: %s (%.1f MB)", audio_url, byte_size / (1024 * 1024))
+        pages_base = config["pages_base"].rstrip("/")
+        audio_url = f"{pages_base}/audio/{mp3_name}"
+        logger.info("☁️ Staged podcast MP3 for GitHub Pages (audio/mpeg): %s (%.1f MB)", audio_url, byte_size / (1024 * 1024))
 
-        docs_dir = root_dir / "docs"
-        docs_dir.mkdir(parents=True, exist_ok=True)
         db_file = docs_dir / "episodes.json"
         episodes: List[Dict[str, Any]] = []
         if db_file.is_file():
@@ -239,11 +236,20 @@ def publish_podcast_episode(
         }
         episodes = [e for e in episodes if e.get("title", "").lower() != clean_title.lower()]
         episodes.insert(0, new_ep)
-        episodes = episodes[:400]
+        episodes = episodes[:MAX_PAGES_EPISODES]
         db_file.write_text(json.dumps(episodes, ensure_ascii=False, indent=2), encoding="utf-8")
 
+        keep_names = {
+            str(e.get("audio_url", "")).rsplit("/", 1)[-1]
+            for e in episodes
+            if "/audio/" in str(e.get("audio_url", ""))
+        }
+        for old_mp3 in audio_dir.glob("*.mp3"):
+            if old_mp3.name not in keep_names:
+                old_mp3.unlink(missing_ok=True)
+
         build_podcast_rss(docs_dir, config, episodes)
-        feed_url = f"{config['pages_base'].rstrip('/')}/podcast.xml"
+        feed_url = f"{pages_base}/podcast.xml"
         logger.info("✅ Podcast RSS feed updated: %s (%d episodes)", feed_url, len(episodes))
         return feed_url
     except Exception as exc:
