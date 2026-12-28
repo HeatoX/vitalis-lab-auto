@@ -1,79 +1,85 @@
 {
-  "updated_at": "2026-12-26T01:07:52",
+  "updated_at": "2026-12-28T01:07:25",
   "channel": "VITALIS LAB",
-  "subscribers": 1,
-  "delta_subs": 0,
-  "total_views": 100,
-  "delta_views": 32,
-  "video_count": 8,
+  "subscribers": 3,
+  "delta_subs": 2,
+  "total_views": 791,
+  "delta_views": 691,
+  "video_count": 11,
   "top_videos": [
+    {
+      "id": "27z2QVtLIGA",
+      "title": "Why 4x4 Intervals Rebuild Your VO2 Max #Biohacking #Shorts",
+      "views": 505,
+      "likes": 11,
+      "score": 637
+    },
     {
       "id": "PN5jUqgPrqE",
       "title": "Why Your Brain Wakes Up At 3 AM #Biohacking #Shorts",
-      "views": 104,
-      "likes": 3,
-      "score": 140
+      "views": 146,
+      "likes": 5,
+      "score": 206
     },
     {
       "id": "7wI4OlC8xIo",
       "title": "Your Brain After 90 Minutes Without Coffee #Shorts",
-      "views": 43,
-      "likes": 3,
-      "score": 79
-    },
-    {
-      "id": "XV7xGQDM7-c",
-      "title": "Why Slow Cardio Rebuilds Your Mitochondria #Biohacking #Shorts",
-      "views": 43,
-      "likes": 1,
-      "score": 55
+      "views": 62,
+      "likes": 5,
+      "score": 122
     }
   ],
   "analytics_v2": {
     "available": true,
-    "countries": [],
+    "countries": [
+      {
+        "country": "US",
+        "views": 185,
+        "ret_pct": 56.2
+      }
+    ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 42,
-        "ret_pct": 60.7
+        "views": 247,
+        "ret_pct": 57.1
       },
       {
         "source": "YT_SEARCH",
-        "views": 12,
-        "ret_pct": 35.2
+        "views": 20,
+        "ret_pct": 23.5
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 4,
-        "ret_pct": 6.1
-      },
-      {
-        "source": "YT_CHANNEL",
-        "views": 3,
-        "ret_pct": 71.7
+        "views": 8,
+        "ret_pct": 31.4
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 3,
-        "ret_pct": 32.5
+        "views": 6,
+        "ret_pct": 43.3
+      },
+      {
+        "source": "SUBSCRIBER",
+        "views": 5,
+        "ret_pct": 0.0
       }
     ],
-    "avg_retention_pct": 32.8,
-    "watch_hours_28d": 0.4,
+    "avg_retention_pct": 48.2,
+    "watch_hours_28d": 1.8,
     "subs_gained_28d": 1,
-    "views_28d": 67
+    "views_28d": 295
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Why Your Brain Wakes Up At [Specific Time] #[Niche]",
-      "Your Brain After [Time/Metric] Without [Stimulant]",
-      "Why [Contrarian Habit] Rebuilds Your [Biological Marker]"
+      "Por qué [Rutina/Hábito] destruye tu [Métrica de salud] #Biohacking",
+      "Lo que le pasa a tu cerebro después de [X tiempo sin estímulo] #Shorts",
+      "El protocolo exacto de los atletas de élite para [Objetivo de longevidade] #Performance"
     ],
     "thumbnail_guidelines": [
-      "Usar contraste alto con colores neon (verde biohacking o azul neurociencia)",
-      "Incluir un elemento visual anatómico simple y shocking (ej. cerebro brilhante o célula dañada)",
-      "Texto minimalista de máximo 3 palabras con tipografía sans-serif gruesa"
+      "Usar contraste alto con fondos oscuros y acentos en verde neón o azul eléctrico para retención visual en Shorts",
+      "Incluir un elemento biológico central (cerebro, corazón, estructura celular) con una etiqueta de texto masiva de máximo 3 palabras",
+      "Mantener la regla de los tercios dejando libre la esquina inferior derecha para evitar superposición con la interfaz de YouTube"
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -83,15 +89,15 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Optimización del sueño y despertares nocturnos (el formato corto de 3 AM funcionó mejor)",
-      "Neuroquímica del café y dependencia de la cafeína a corto plazo",
-      "Cardio de baja intensidad (Zone 2) y ciencia mitocondrial"
+      "Optimización de VO2 Max y protocolos de intervalos de alta intensidad",
+      "Neurociencia del sueño interrumpido y despertares nocturnos a las 3 AM",
+      "Bioquímica del café y su impacto en la claridad mental a corto plazo"
     ],
     "angles_to_avoid": [
-      "Consejos genéricos de salud sin un gancho biológico o neurológico fuerte",
-      "Rutinas largas sin una métrica de tiempo o impacto inmediato en el título"
+      "Consejos genéricos de bienestar sin respaldo científico o métricas precisas",
+      "Formatos largos orientados a SEO tradicional sin gancho visual inmediato en los primeros 2 segundos"
     ],
-    "daily_action_summary": "Publica 1 Short diario sobre hacks circadianos con retención mayor al 60% para escalar el canal.",
+    "daily_action_summary": "Publica 1 Short diario sobre hacks matutinos de neurociencia con retención superior al 60%.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
