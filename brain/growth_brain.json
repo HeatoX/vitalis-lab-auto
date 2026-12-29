@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-28T01:07:25",
+  "updated_at": "2026-12-29T01:07:28",
   "channel": "VITALIS LAB",
-  "subscribers": 3,
-  "delta_subs": 2,
-  "total_views": 791,
-  "delta_views": 691,
-  "video_count": 11,
+  "subscribers": 4,
+  "delta_subs": 1,
+  "total_views": 888,
+  "delta_views": 97,
+  "video_count": 12,
   "top_videos": [
     {
       "id": "27z2QVtLIGA",
       "title": "Why 4x4 Intervals Rebuild Your VO2 Max #Biohacking #Shorts",
-      "views": 505,
+      "views": 596,
       "likes": 11,
-      "score": 637
+      "score": 728
     },
     {
       "id": "PN5jUqgPrqE",
@@ -22,11 +22,11 @@
       "score": 206
     },
     {
-      "id": "7wI4OlC8xIo",
-      "title": "Your Brain After 90 Minutes Without Coffee #Shorts",
-      "views": 62,
-      "likes": 5,
-      "score": 122
+      "id": "lp7ycRKESRw",
+      "title": "El protocolo exacto de los atletas para medir tu longevidad #Biohacking #Shorts",
+      "views": 168,
+      "likes": 3,
+      "score": 204
     }
   ],
   "analytics_v2": {
@@ -34,52 +34,52 @@
     "countries": [
       {
         "country": "US",
-        "views": 185,
-        "ret_pct": 56.2
+        "views": 574,
+        "ret_pct": 54.7
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 247,
-        "ret_pct": 57.1
+        "views": 681,
+        "ret_pct": 52.3
       },
       {
         "source": "YT_SEARCH",
-        "views": 20,
-        "ret_pct": 23.5
-      },
-      {
-        "source": "RELATED_VIDEO",
-        "views": 8,
-        "ret_pct": 31.4
-      },
-      {
-        "source": "YT_OTHER_PAGE",
-        "views": 6,
-        "ret_pct": 43.3
+        "views": 35,
+        "ret_pct": 30.6
       },
       {
         "source": "SUBSCRIBER",
-        "views": 5,
-        "ret_pct": 0.0
+        "views": 20,
+        "ret_pct": 2.2
+      },
+      {
+        "source": "YT_OTHER_PAGE",
+        "views": 19,
+        "ret_pct": 54.0
+      },
+      {
+        "source": "RELATED_VIDEO",
+        "views": 9,
+        "ret_pct": 28.6
       }
     ],
-    "avg_retention_pct": 48.2,
-    "watch_hours_28d": 1.8,
-    "subs_gained_28d": 1,
-    "views_28d": 295
+    "avg_retention_pct": 47.3,
+    "watch_hours_28d": 3.6,
+    "subs_gained_28d": 3,
+    "views_28d": 777
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Por qué [Rutina/Hábito] destruye tu [Métrica de salud] #Biohacking",
-      "Lo que le pasa a tu cerebro después de [X tiempo sin estímulo] #Shorts",
-      "El protocolo exacto de los atletas de élite para [Objetivo de longevidade] #Performance"
+      "Por qué [Problema Biológico Común] a las [Hora/Métrica] #Biohacking",
+      "Cómo reconstruir tu [Métrica de Rendimiento] con el protocolo de 4x4",
+      "El secreto de los atletas de élite para [Objetivo de Longevidad]"
     ],
     "thumbnail_guidelines": [
-      "Usar contraste alto con fondos oscuros y acentos en verde neón o azul eléctrico para retención visual en Shorts",
-      "Incluir un elemento biológico central (cerebro, corazón, estructura celular) con una etiqueta de texto masiva de máximo 3 palabras",
-      "Mantener la regla de los tercios dejando libre la esquina inferior derecha para evitar superposición con la interfaz de YouTube"
+      "Usar contraste alto con fondo oscuro y acentos en verde neón o azul eléctrico",
+      "Incluir un elemento visual médico o científico impactante (ej. escaneo cerebral, gráfico de VO2)",
+      "Texto minimalista de máximo 3 palabras en mayúsculas enfocado en el dolor o la solución"
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -89,15 +89,15 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Optimización de VO2 Max y protocolos de intervalos de alta intensidad",
-      "Neurociencia del sueño interrumpido y despertares nocturnos a las 3 AM",
-      "Bioquímica del café y su impacto en la claridad mental a corto plazo"
+      "Protocolos de VO2 Max y cardio de alta intensidad para longevidad",
+      "Neurociencia del sueño y despertares nocturnos a las 3 AM",
+      "Métricas exactas de rendimiento y pruebas de biomarcadores"
     ],
     "angles_to_avoid": [
-      "Consejos genéricos de bienestar sin respaldo científico o métricas precisas",
-      "Formatos largos orientados a SEO tradicional sin gancho visual inmediato en los primeros 2 segundos"
+      "Mezclar idiomas en el título y contenido (ej. usar español en canales enfocados en audiencia US/UK)",
+      "Contenido generalista sin protocolos accionables o datos científicos respaldados"
     ],
-    "daily_action_summary": "Publica 1 Short diario sobre hacks matutinos de neurociencia con retención superior al 60%.",
+    "daily_action_summary": "Publica Shorts diarios en inglés sobre hacks de sueño y VO2 max con ganchos agresivos en los primeros 2s.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
