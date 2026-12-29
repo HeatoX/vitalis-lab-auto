@@ -196,9 +196,11 @@ def main() -> None:
             f"📘 GET THE 30-DAY DOPAMINE, FOCUS & DEEP SLEEP PROTOCOL (Full PDF + Printable 30-Day Tracker):\n"
             f"👉 https://pablogon4.gumroad.com/l/30-day-dopamine-sleep-protocol\n\n"
             f"🎧 Listen on Spotify: https://open.spotify.com/show/7KIFTXyWJbOXed8b4ltzwm\n\n"
+            f"⌚ Sleep trackers & longevity books (eBay): https://www.ebay.com/sch/i.html?_nkw=sleep+tracker+longevity+book&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253&customid=vitalis-lab&toolid=10001&mkevt=1\n\n"
             f"⏱️ CHAPTERS:\n" + "\n".join(ch_lines) + "\n\n"
             f"🔔 Subscribe to @VitalisLabHQ for evidence-based longevity & neuroscience protocols.\n"
             f"(Educational content only — not medical advice.)\n\n"
+            f"Disclosure: When you click on links to eBay in this description and make a purchase, this channel may earn a commission through the eBay Partner Network (at no extra cost to you).\n\n"
             f"#Biohacking #Longevity #Neuroscience #BrainScience #VitalisLab{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["biohacking", "longevity", "brain science", "neuroscience", "healthspan", "vitalis lab"]))
