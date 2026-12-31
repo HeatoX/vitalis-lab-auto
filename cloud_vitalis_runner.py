@@ -1,8 +1,9 @@
-"""Vitalis Lab (@VitalisLabHQ) — Autonomous $0 Cloud Runner."""
+"""Vitalis Lab (@VitalisLabScience) — Autonomous $0 Cloud Runner."""
 
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import logging
 import os
@@ -86,7 +87,25 @@ def _pick_topic(state: Dict[str, Any], forced: str = "") -> Dict[str, str]:
     return random.choice(VITALIS_TOPICS)
 
 
-def _upload_to_youtube(video_path: Path, title: str, description: str, tags: List[str], thumbnail_path: Optional[Path] = None, privacy: str = "public") -> str:
+def _compute_publish_at_iso(mode: str) -> Optional[str]:
+    """Schedule premiere at peak US audience hour (Shorts: 16:30 UTC, Longs: 20:30 UTC)."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    hour, minute = (16, 30) if mode == "short" else (20, 30)
+    target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if (target - now).total_seconds() < 900:
+        return None
+    return target.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _upload_to_youtube(
+    video_path: Path,
+    title: str,
+    description: str,
+    tags: List[str],
+    thumbnail_path: Optional[Path] = None,
+    privacy: str = "public",
+    publish_at_iso: Optional[str] = None,
+) -> str:
     if not TOKEN_FILE.is_file() or TOKEN_FILE.stat().st_size < 20:
         logger.info("No OAuth token found; skipping upload.")
         return ""
@@ -101,6 +120,12 @@ def _upload_to_youtube(video_path: Path, title: str, description: str, tags: Lis
         TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
 
     yt = build("youtube", "v3", credentials=creds)
+    status_body: Dict[str, Any] = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True}
+    if publish_at_iso and privacy == "public":
+        status_body["privacyStatus"] = "private"
+        status_body["publishAt"] = publish_at_iso
+        logger.info("Scheduled peak-hour US premiere: %s", publish_at_iso)
+
     body = {
         "snippet": {
             "title": title[:98],
@@ -110,7 +135,7 @@ def _upload_to_youtube(video_path: Path, title: str, description: str, tags: Lis
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
         },
-        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True},
+        "status": status_body,
     }
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
@@ -137,12 +162,13 @@ def _upload_to_youtube(video_path: Path, title: str, description: str, tags: Lis
     return url
 
 
-def _notify_telegram(title: str, url: str, mode: str, dur_min: float, podcast_url: str = "") -> None:
+def _notify_telegram(title: str, url: str, mode: str, dur_min: float, podcast_url: str = "", publish_at_iso: Optional[str] = None) -> None:
     tok, cid = os.getenv("TELEGRAM_BOT_TOKEN", "").strip(), os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not tok or not cid:
         return
+    sched = f"\n📅 Estreno pico EE. UU.: {publish_at_iso}" if publish_at_iso else ""
     tag = "🧬⚡ *VITALIS LAB — Longevity Deep Dive*" if mode == "long" else "🧬✨ *VITALIS LAB — Brain Science Short*"
-    msg = f"{tag}\n\n🎬 *{title}*\n⏱️ Duración: {dur_min:.1f} min\n" + (f"🔗 YouTube: {url}\n" if url else "") + (f"🎙️ Podcast RSS (Spotify/Apple): {podcast_url}" if podcast_url else "")
+    msg = f"{tag}\n\n🎬 *{title}*\n⏱️ Duración: {dur_min:.1f} min{sched}\n" + (f"🔗 YouTube: {url}\n" if url else "") + (f"🎙️ Podcast RSS (Spotify/Apple): {podcast_url}" if podcast_url else "")
     try:
         r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": cid, "text": msg, "parse_mode": "Markdown"}, timeout=25)
         if r.status_code != 200:
@@ -157,7 +183,10 @@ def main() -> None:
     parser.add_argument("--title", type=str, default="")
     parser.add_argument("--upload-youtube", action="store_true")
     parser.add_argument("--privacy", type=str, default=os.getenv("YOUTUBE_PRIVACY", "public"))
+    parser.add_argument("--publish-now", action="store_true", help="Skip peak-hour publishAt scheduling")
     args = parser.parse_args()
+
+    publish_at_iso = None if (args.publish_now or args.privacy != "public") else _compute_publish_at_iso(args.mode)
 
     t0 = time.time()
     state = _load_state()
@@ -180,12 +209,19 @@ def main() -> None:
         voice_mp3 = synthesize_vitalis_voice(narration, out_dir / "voice.mp3", is_short=False)
         audio_m4a, total_dur, v_dur = mix_biotech_audio(voice_mp3, out_dir / "master.m4a")
         srt_file = build_synced_srt(narration, v_dur, out_dir / "subs.srt", words_per_line=7)
-        clips = fetch_biotech_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "brain_science"), out_dir / "clips", 1920, 1080, count=12)
-        video_mp4, thumb_bg = render_vitalis_video(clips, audio_m4a, total_dur, out_dir / "vitalis_doc.mp4", srt_file, 1920, 1080)
+        ch_queries: List[str] = []
+        for ch in pkg["chapters"]:
+            if isinstance(ch.get("video_queries"), list):
+                ch_queries.extend(str(q).strip() for q in ch["video_queries"] if str(q).strip())
+        ch_queries.extend(pkg.get("video_queries") or [])
+        clips = fetch_biotech_cinema_clips(ch_queries, topic.get("pillar", "brain_science"), out_dir / "clips", 1920, 1080, count=34)
+        video_mp4, thumb_bg = render_vitalis_video(
+            clips, audio_m4a, total_dur, out_dir / "vitalis_doc.mp4", srt_file, 1920, 1080, chapters=pkg["chapters"],
+        )
         thumb_jpg = generate_vitalis_thumbnail(thumb_bg, pkg.get("thumbnail_headline") or "UPGRADE YOUR BIOLOGY", out_dir / "thumb.jpg")
 
         ch_lines = []
-        ch_step = max(60, int(v_dur // max(1, len(pkg["chapters"]))))
+        ch_step = max(45, int(v_dur // max(1, len(pkg["chapters"]))))
         for ci, ch in enumerate(pkg["chapters"]):
             mm, ss = divmod(ci * ch_step, 60)
             ch_lines.append(f"{mm:02d}:{ss:02d} {ch.get('chapter_title', f'Part {ci+1}')}")
@@ -198,13 +234,13 @@ def main() -> None:
             f"🎧 Listen on Spotify: https://open.spotify.com/show/7KIFTXyWJbOXed8b4ltzwm\n\n"
             f"⌚ Sleep trackers & longevity books (eBay): https://www.ebay.com/sch/i.html?_nkw=sleep+tracker+longevity+book&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253&customid=vitalis-lab&toolid=10001&mkevt=1\n\n"
             f"⏱️ CHAPTERS:\n" + "\n".join(ch_lines) + "\n\n"
-            f"🔔 Subscribe to @VitalisLabHQ for evidence-based longevity & neuroscience protocols.\n"
+            f"🔔 Subscribe to @VitalisLabScience for evidence-based longevity & neuroscience protocols.\n"
             f"(Educational content only — not medical advice.)\n\n"
             f"Disclosure: When you click on links to eBay in this description and make a purchase, this channel may earn a commission through the eBay Partner Network (at no extra cost to you).\n\n"
             f"#Biohacking #Longevity #Neuroscience #BrainScience #VitalisLab{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["biohacking", "longevity", "brain science", "neuroscience", "healthspan", "vitalis lab"]))
-        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy) if args.upload_youtube else ""
+        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Failed uploading Long Longevity Video.")
         podcast_url = ""
@@ -227,20 +263,25 @@ def main() -> None:
                     "email": "pablogonzalez1515@gmail.com",
                     "github_repo": "HeatoX/vitalis-lab-auto",
                     "pages_base": "https://heatox.github.io/vitalis-lab-auto",
-                    "website": "https://www.youtube.com/@VitalisLabHQ",
+                    "website": "https://www.youtube.com/@VitalisLabScience",
                 },
             ) or ""
         except Exception as _pe:
             logger.warning("Podcast hook skipped: %s", _pe)
-        _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, podcast_url=podcast_url)
+        _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, podcast_url=podcast_url, publish_at_iso=publish_at_iso)
     else:
         pkg = generate_short_biotech_script(topic)
         narration = pkg["narration"]
         hook_banner = pkg.get("hook_banner") or "BRAIN PROTOCOL"
+        stat_badge = pkg.get("stat_badge") or ""
+        protocol_steps = pkg.get("protocol_steps") or []
         voice_mp3 = synthesize_vitalis_voice(narration, out_dir / "voice_s.mp3", is_short=True)
         audio_m4a, total_dur, v_dur = mix_biotech_audio(voice_mp3, out_dir / "master_s.m4a", is_short=True)
-        ass_file = build_vitalis_short_ass(narration, v_dur, out_dir / "subs_s.ass", hook_banner=hook_banner)
-        clips = fetch_biotech_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "brain_science"), out_dir / "clips_s", 1080, 1920, count=10)
+        ass_file = build_vitalis_short_ass(
+            narration, v_dur, out_dir / "subs_s.ass",
+            hook_banner=hook_banner, stat_badge=stat_badge, protocol_steps=protocol_steps,
+        )
+        clips = fetch_biotech_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "brain_science"), out_dir / "clips_s", 1080, 1920, count=16)
         video_mp4, _ = render_vitalis_video(clips, audio_m4a, total_dur, out_dir / "vitalis_short.mp4", ass_file, 1080, 1920)
 
         yt_title = pkg.get("youtube_title") or f"{topic['title'][:58]} #Biohacking #Shorts"
@@ -250,14 +291,14 @@ def main() -> None:
             f"🧬 {pkg.get('description_intro', topic['hook'])}\n\n"
             f"📘 Get The 30-Day Dopamine, Focus & Deep Sleep Protocol (PDF + Printable Tracker):\n"
             f"👉 https://pablogon4.gumroad.com/l/30-day-dopamine-sleep-protocol\n\n"
-            f"⚡ Full longevity & neuroscience protocols on @VitalisLabHQ.\n\n"
+            f"⚡ Full longevity & neuroscience protocols on @VitalisLabScience.\n\n"
             f"#Biohacking #Longevity #BrainScience #VitalisLab #Shorts{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["biohacking", "longevity", "brain science", "vitalis lab", "shorts"]))
-        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, None, privacy=args.privacy) if args.upload_youtube else ""
+        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, None, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Failed uploading Science Short.")
-        _notify_telegram(yt_title, yt_url, "short", total_dur / 60.0)
+        _notify_telegram(yt_title, yt_url, "short", total_dur / 60.0, publish_at_iso=publish_at_iso)
 
     state.setdefault("used_titles", []).append(topic["title"])
     state["total_published"] = int(state.get("total_published", 0)) + 1
