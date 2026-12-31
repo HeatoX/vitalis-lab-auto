@@ -314,7 +314,7 @@ def mix_biotech_audio(voice_mp3: Path, out_m4a: Path, is_short: bool = False) ->
         f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_st:.2f}:d={fade_out}[p1];"
         f"sine=frequency=164.81:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.13:d=0.45,volume=0.016,lowpass=f=280,"
         f"afade=t=in:st=0:d=0.8,afade=t=out:st={fade_st:.2f}:d={fade_out}[p2];"
-        f"sine=frequency=246.94:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.09:d=0.55,volume=0.010,lowpass=f=360,"
+        f"sine=frequency=246.94:sample_rate=44100:duration={total_dur:.2f},tremolo=f=0.11:d=0.55,volume=0.010,lowpass=f=360,"
         f"afade=t=in:st=0:d=1.2,afade=t=out:st={fade_st:.2f}:d={fade_out}[p3];"
         f"anoisesrc=color=pink:amplitude=0.016:sample_rate=44100:duration={total_dur:.2f},"
         f"bandpass=f=520:width_type=h:w=380,afade=t=in:st=0:d=0.9,afade=t=out:st={fade_st:.2f}:d={fade_out}[air];"
