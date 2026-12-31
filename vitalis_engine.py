@@ -62,7 +62,7 @@ def _call_gemini_json(prompt: str, temperature: float = 0.7) -> Dict[str, Any]:
         for model_id in ("gemini-flash-latest", "gemini-flash-lite-latest"):
             for key in keys:
                 try:
-                    client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
+                    client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=45_000))
                     resp = client.models.generate_content(
                         model=model_id,
                         contents=prompt,
