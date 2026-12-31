@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-30T01:07:29",
+  "updated_at": "2026-12-31T01:07:41",
   "channel": "VITALIS LAB",
-  "subscribers": 5,
-  "delta_subs": 1,
-  "total_views": 1166,
-  "delta_views": 278,
-  "video_count": 14,
+  "subscribers": 4,
+  "delta_subs": -1,
+  "total_views": 1196,
+  "delta_views": 30,
+  "video_count": 15,
   "top_videos": [
     {
       "id": "27z2QVtLIGA",
       "title": "Why 4x4 Intervals Rebuild Your VO2 Max #Biohacking #Shorts",
-      "views": 601,
+      "views": 606,
       "likes": 11,
-      "score": 733
+      "score": 738
     },
     {
       "id": "lp7ycRKESRw",
       "title": "El protocolo exacto de los atletas para medir tu longevidad #Biohacking #Shorts",
-      "views": 227,
+      "views": 228,
       "likes": 5,
-      "score": 287
+      "score": 288
     },
     {
-      "id": "PN5jUqgPrqE",
-      "title": "Why Your Brain Wakes Up At 3 AM #Biohacking #Shorts",
-      "views": 146,
-      "likes": 5,
-      "score": 206
+      "id": "7C4AnZiaOXw",
+      "title": "The Exact Protocol to Fix Your Cellular Aging #Biohacking #Shorts",
+      "views": 144,
+      "likes": 8,
+      "score": 240
     }
   ],
   "analytics_v2": {
@@ -34,30 +34,30 @@
     "countries": [
       {
         "country": "US",
-        "views": 626,
-        "ret_pct": 55.7
+        "views": 793,
+        "ret_pct": 55.5
       },
       {
         "country": "DE",
-        "views": 16,
-        "ret_pct": 43.2
+        "views": 33,
+        "ret_pct": 52.7
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 767,
-        "ret_pct": 52.3
+        "views": 1032,
+        "ret_pct": 52.1
       },
       {
         "source": "YT_SEARCH",
-        "views": 43,
-        "ret_pct": 28.8
+        "views": 55,
+        "ret_pct": 30.2
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 23,
-        "ret_pct": 56.7
+        "views": 34,
+        "ret_pct": 56.2
       },
       {
         "source": "SUBSCRIBER",
@@ -70,21 +70,21 @@
         "ret_pct": 28.6
       }
     ],
-    "avg_retention_pct": 48.0,
-    "watch_hours_28d": 4.1,
-    "subs_gained_28d": 3,
-    "views_28d": 878
+    "avg_retention_pct": 48.7,
+    "watch_hours_28d": 5.2,
+    "subs_gained_28d": 4,
+    "views_28d": 1166
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Why [Biomarker/Condition] Happens at [Specific Time/Metric] #Biohacking",
-      "How to Rebuild Your [Metric] Using [Protocol] #Longevity",
-      "The Exact Protocol to Fix Your [Health Issue] #PeakPerformance"
+      "The Exact Protocol to [Fix/Reverse X] #Biohacking",
+      "Why [X Method] Rebuild Your [Metric] #Shorts",
+      "How to hack your [Biological System] in [Time] #Longevity"
     ],
     "thumbnail_guidelines": [
-      "Usa un gancho visual de alto contraste con texto grande de máximo 3 palabras.",
-      "Muestra una cara expresiva o una visualización cerebral/médica impactante.",
-      "Mantén la esquina inferior derecha libre de elementos importantes por la duración del Short."
+      "Usar contraste alto con texto minimalista en inglés y rostros con expresiones de asombro o enfoque científico",
+      "Incluir gráficos biométricos o datos numéricos impactantes (ej. 'VO2 Max', '4x4') para captar atención en el feed",
+      "Mantener la paleta de colores limpia con tonos oscuros y acentos neón (verde/azul) asociados a la salud y tecnología"
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -94,15 +94,15 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Protocolos de VO2 Max y cardio de alta intensidad",
-      "Neurociencia del sueño y despertares nocturnos (ej. 3 AM)",
-      "Métricas exactas de longevidad usadas por atletas elite"
+      "Protocolos de VO2 Max y entrenamiento cardiovascular avanzado",
+      "Reversión del envejecimiento celular y telómeros",
+      "Biohacking cognitivo y neurociencia aplicada al rendimiento"
     ],
     "angles_to_avoid": [
-      "Mezclar idiomas en el título y contenido (ej. español para audiencia de EE.UU.)",
-      "Contenido médico genérico sin protocolos exactos o métricas accionables"
+      "Contenido en idiomas distintos al inglés (baja retención en mercados secundarios)",
+      "Teorías de longevidad sin protocolos accionables ni métricas claras"
     ],
-    "daily_action_summary": "Sube 1 Short diario en inglés enfocado en neurociencia del sueño o protocolos de rendimiento con retención >60%.",
+    "daily_action_summary": "Publica 1 Short diario en inglés enfocado en protocolos de longevidad con retención superior al 55%.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
