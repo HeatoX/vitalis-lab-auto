@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31T01:07:41",
+  "updated_at": "2027-01-01T01:07:37",
   "channel": "VITALIS LAB",
   "subscribers": 4,
-  "delta_subs": -1,
-  "total_views": 1196,
-  "delta_views": 30,
-  "video_count": 15,
+  "delta_subs": 0,
+  "total_views": 1365,
+  "delta_views": 169,
+  "video_count": 17,
   "top_videos": [
     {
       "id": "27z2QVtLIGA",
@@ -15,18 +15,18 @@
       "score": 738
     },
     {
+      "id": "u1AGJiEiooA",
+      "title": "How to hack your brain waste cleanup in 7 hours #Longevity #Shorts",
+      "views": 476,
+      "likes": 9,
+      "score": 584
+    },
+    {
       "id": "lp7ycRKESRw",
       "title": "El protocolo exacto de los atletas para medir tu longevidad #Biohacking #Shorts",
       "views": 228,
       "likes": 5,
       "score": 288
-    },
-    {
-      "id": "7C4AnZiaOXw",
-      "title": "The Exact Protocol to Fix Your Cellular Aging #Biohacking #Shorts",
-      "views": 144,
-      "likes": 8,
-      "score": 240
     }
   ],
   "analytics_v2": {
@@ -34,8 +34,8 @@
     "countries": [
       {
         "country": "US",
-        "views": 793,
-        "ret_pct": 55.5
+        "views": 810,
+        "ret_pct": 55.0
       },
       {
         "country": "DE",
@@ -46,22 +46,22 @@
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1032,
-        "ret_pct": 52.1
+        "views": 1055,
+        "ret_pct": 51.9
       },
       {
         "source": "YT_SEARCH",
-        "views": 55,
-        "ret_pct": 30.2
+        "views": 58,
+        "ret_pct": 33.2
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 34,
-        "ret_pct": 56.2
+        "views": 35,
+        "ret_pct": 54.4
       },
       {
         "source": "SUBSCRIBER",
-        "views": 20,
+        "views": 21,
         "ret_pct": 2.2
       },
       {
@@ -70,21 +70,21 @@
         "ret_pct": 28.6
       }
     ],
-    "avg_retention_pct": 48.7,
-    "watch_hours_28d": 5.2,
-    "subs_gained_28d": 4,
-    "views_28d": 1166
+    "avg_retention_pct": 49.4,
+    "watch_hours_28d": 5.5,
+    "subs_gained_28d": 5,
+    "views_28d": 1196
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "The Exact Protocol to [Fix/Reverse X] #Biohacking",
-      "Why [X Method] Rebuild Your [Metric] #Shorts",
-      "How to hack your [Biological System] in [Time] #Longevity"
+      "Por qué [X protocolo de biohacking] reconstruye tu [Métrica biológica] #Shorts",
+      "Cómo hackear tu [Sistema corporal] en [Número] horas #Longevity",
+      "El protocolo exacto de la élite para medir tu [Biomarcador] #PeakPerformance"
     ],
     "thumbnail_guidelines": [
-      "Usar contraste alto con texto minimalista en inglés y rostros con expresiones de asombro o enfoque científico",
-      "Incluir gráficos biométricos o datos numéricos impactantes (ej. 'VO2 Max', '4x4') para captar atención en el feed",
-      "Mantener la paleta de colores limpia con tonos oscuros y acentos neón (verde/azul) asociados a la salud y tecnología"
+      "Usa textos cortos de alto impacto con contraste amarillo sobre fondo oscuro",
+      "Muestra datos biológicos impactantes o escáneres cerebrales en miniatura",
+      "Mantén rostros humanos expresivos con expresiones de asombro o enfoque extremo"
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -94,15 +94,15 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Protocolos de VO2 Max y entrenamiento cardiovascular avanzado",
-      "Reversión del envejecimiento celular y telómeros",
-      "Biohacking cognitivo y neurociencia aplicada al rendimiento"
+      "Optimización de VO2 Max y entrenamiento de intervalos de alta intensidad",
+      "Limpieza del sistema glinfático y optimización del sueño profundo",
+      "Protocolos de rendimiento cognitivo y neurociencia aplicada"
     ],
     "angles_to_avoid": [
-      "Contenido en idiomas distintos al inglés (baja retención en mercados secundarios)",
-      "Teorías de longevidad sin protocolos accionables ni métricas claras"
+      "Contenido en idiomas distintos al inglés para evitar la fragmentación de audiencia",
+      "Consejos de salud genéricos sin respaldo de métricas o protocolos de élite"
     ],
-    "daily_action_summary": "Publica 1 Short diario en inglés enfocado en protocolos de longevidad con retención superior al 55%.",
+    "daily_action_summary": "Publica 1 Short diario en inglés enfocado en protocolos de biohacking respaldados por ciencia.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
