@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T01:07:37",
+  "updated_at": "2027-01-02T01:07:20",
   "channel": "VITALIS LAB",
   "subscribers": 4,
   "delta_subs": 0,
-  "total_views": 1365,
-  "delta_views": 169,
-  "video_count": 17,
+  "total_views": 1894,
+  "delta_views": 529,
+  "video_count": 19,
   "top_videos": [
     {
       "id": "27z2QVtLIGA",
@@ -17,16 +17,16 @@
     {
       "id": "u1AGJiEiooA",
       "title": "How to hack your brain waste cleanup in 7 hours #Longevity #Shorts",
-      "views": 476,
-      "likes": 9,
-      "score": 584
+      "views": 533,
+      "likes": 11,
+      "score": 665
     },
     {
       "id": "lp7ycRKESRw",
       "title": "El protocolo exacto de los atletas para medir tu longevidad #Biohacking #Shorts",
-      "views": 228,
+      "views": 229,
       "likes": 5,
-      "score": 288
+      "score": 289
     }
   ],
   "analytics_v2": {
@@ -34,8 +34,8 @@
     "countries": [
       {
         "country": "US",
-        "views": 810,
-        "ret_pct": 55.0
+        "views": 943,
+        "ret_pct": 58.0
       },
       {
         "country": "DE",
@@ -46,18 +46,18 @@
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1055,
-        "ret_pct": 51.9
+        "views": 1215,
+        "ret_pct": 55.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 58,
-        "ret_pct": 33.2
+        "views": 63,
+        "ret_pct": 33.5
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 35,
-        "ret_pct": 54.4
+        "views": 39,
+        "ret_pct": 53.7
       },
       {
         "source": "SUBSCRIBER",
@@ -70,21 +70,21 @@
         "ret_pct": 28.6
       }
     ],
-    "avg_retention_pct": 49.4,
-    "watch_hours_28d": 5.5,
+    "avg_retention_pct": 52.1,
+    "watch_hours_28d": 6.7,
     "subs_gained_28d": 5,
-    "views_28d": 1196
+    "views_28d": 1365
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Por qué [X protocolo de biohacking] reconstruye tu [Métrica biológica] #Shorts",
-      "Cómo hackear tu [Sistema corporal] en [Número] horas #Longevity",
-      "El protocolo exacto de la élite para medir tu [Biomarcador] #PeakPerformance"
+      "Por qué [X protocolo] reconstruye tu [Métrica de Rendimiento] #Biohacking",
+      "Cómo limpiar tu cerebro en [X horas] #Longevity",
+      "El protocolo exacto de los atletas para medir tu [Métrica]"
     ],
     "thumbnail_guidelines": [
-      "Usa textos cortos de alto impacto con contraste amarillo sobre fondo oscuro",
-      "Muestra datos biológicos impactantes o escáneres cerebrales en miniatura",
-      "Mantén rostros humanos expresivos con expresiones de asombro o enfoque extremo"
+      "Usa imágenes de alto contraste con gráficos biométricos o escáneres cerebrales en primer plano",
+      "Incluye texto dinámico gigante de máximo 3 palabras con colores amarillo neón o blanco",
+      "Añade rostros humanos mostrando expresiones de asombro o enfoque extremo (peak performance)"
     ],
     "recommended_hashtags": [
       "#Biohacking",
@@ -94,15 +94,15 @@
       "#VitalisLab"
     ],
     "topics_to_double_down": [
-      "Optimización de VO2 Max y entrenamiento de intervalos de alta intensidad",
-      "Limpieza del sistema glinfático y optimización del sueño profundo",
-      "Protocolos de rendimiento cognitivo y neurociencia aplicada"
+      "Intervalos 4x4 y optimización extrema de VO2 Max",
+      "Limpieza del sistema glinfático y neurociencia del sueño",
+      "Protocolos de rendimiento humano y biomarcadores de atletas de élite"
     ],
     "angles_to_avoid": [
-      "Contenido en idiomas distintos al inglés para evitar la fragmentación de audiencia",
-      "Consejos de salud genéricos sin respaldo de métricas o protocolos de élite"
+      "Contenido generalista de salud sin datos científicos duros o métricas exactas",
+      "Uso de idiomas distintos al inglés en los títulos y ganchos principales"
     ],
-    "daily_action_summary": "Publica 1 Short diario en inglés enfocado en protocolos de biohacking respaldados por ciencia.",
+    "daily_action_summary": "Publica 1 Short diario en inglés enfocado en neurociencia o biohacking con un gancho de retención agresivo en los primeros 2 segundos.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$360 – $600 USD/mes"
   }
